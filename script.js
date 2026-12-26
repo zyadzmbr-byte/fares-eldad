@@ -1563,7 +1563,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (window.injectCountryModal) window.injectCountryModal();
     if (window.injectFloatingAdmin) window.injectFloatingAdmin();
-    if (window.injectThemeButton) window.injectThemeButton();
+    localStorage.removeItem('goldenTheme');
+    document.body.classList.remove('golden-theme');
     if (window.injectWhatsAppButton) window.injectWhatsAppButton();
     if (window.injectCartModal) window.injectCartModal();
     if (window.injectBookTransition) window.injectBookTransition();
@@ -1572,7 +1573,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 window.injectThemeButton = function () {
-    if (document.getElementById('theme-toggle-btn')) return;
+    const oldBtn = document.getElementById('theme-toggle-btn');
+    if (oldBtn) oldBtn.remove();
+    return;
     let btn = document.createElement('button');
     btn.id = 'theme-toggle-btn';
     btn.title = 'تغيير المظهر';
