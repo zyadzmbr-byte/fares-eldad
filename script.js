@@ -714,6 +714,36 @@ window.handleLogin = async function (e) {
         return;
     }
 
+    // Monthly Subscription Timer (30 days)
+    const now = Date.now();
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+    if (!user.subscriptionExpiresAt) {
+        user.subscriptionStart = now;
+        user.subscriptionExpiresAt = now + THIRTY_DAYS_MS;
+        if (window.fsData && window.fsData.updateUser) {
+            try { await window.fsData.updateUser(user.fsId || user.code, { subscriptionStart: user.subscriptionStart, subscriptionExpiresAt: user.subscriptionExpiresAt }); } catch (err) { }
+        }
+        let localUsers = JSON.parse(localStorage.getItem('spedia_users') || '[]');
+        let idx = localUsers.findIndex(u => u.code === user.code);
+        if (idx > -1) {
+            localUsers[idx].subscriptionStart = user.subscriptionStart;
+            localUsers[idx].subscriptionExpiresAt = user.subscriptionExpiresAt;
+            localStorage.setItem('spedia_users', JSON.stringify(localUsers));
+        }
+    }
+
+    const msRemaining = user.subscriptionExpiresAt - now;
+    const daysRemaining = Math.ceil(msRemaining / (24 * 60 * 60 * 1000));
+
+    if (msRemaining <= 0) {
+        alert("⛔ عذراً، انتهت صلاحية اشتراكك الشهري (30 يوماً).\nيرجى التواصل مع الإدارة لتجديد الاشتراك لتتمكن من تسجيل الدخول مجدداً.");
+        return;
+    }
+
+    if (daysRemaining <= 5) {
+        alert(`⚠️ تنبيه: يتبقى ${daysRemaining} ${daysRemaining === 1 ? 'يوم واحد' : 'أيام'} فقط على انتهاء اشتراكك الشهري!\nيرجى التواصل مع الإدارة لتجديد الاشتراك قبل إغلاق الحساب.`);
+    }
+
     if (user.unlocked && Array.isArray(user.unlocked)) {
         localStorage.setItem('spedia_unlocked', JSON.stringify(user.unlocked));
     }
@@ -742,7 +772,17 @@ window.finishRegister = async function (e) {
         return;
     }
 
-    let newUser = { code, name, phone, grade, id: Date.now(), role: 'student' };
+    const now = Date.now();
+    let newUser = {
+        code,
+        name,
+        phone,
+        grade,
+        id: now,
+        role: 'student',
+        subscriptionStart: now,
+        subscriptionExpiresAt: now + (30 * 24 * 60 * 60 * 1000)
+    };
 
     if (window.fsData && window.fsData.addUser) {
         try { await window.fsData.addUser(newUser); } catch (e) { }

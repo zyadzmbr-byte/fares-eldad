@@ -1525,136 +1525,508 @@ section {
     background: #f8faff;
 }
 
-/* Mobile Responsive Enhancements removed */
+/* ============================================================
+   Export Toolbar & Modern Buttons
+   ============================================================ */
+.export-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 12px 0 18px;
+}
 
-@media (max-width: 900px) {
+.btn-export-excel,
+.btn-export-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-    /* تصغير المحتوى الذي يعيق الزوم مثل الجمل الكبيره */
-    h1 {
-        font-size: 55px !important;
-        line-height: 1.2 !important;
+.btn-export-excel {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.25);
+}
+
+.btn-export-pdf {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 6px 15px rgba(239, 68, 68, 0.25);
+}
+
+.btn-export-excel:hover,
+.btn-export-pdf:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* ============================================================
+   Admin KPI Analytics Cards
+   ============================================================ */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(18, 30, 51, 0.06);
+    border: 1px solid #eef2f7;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(18, 184, 197, 0.14);
+}
+
+.kpi-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.kpi-info h3 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #121e33;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.kpi-info p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6a7c92;
+    margin: 4px 0 0;
+}
+
+/* ============================================================
+   Student Dashboard New Features UI
+   ============================================================ */
+.feature-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(18, 30, 51, 0.06);
+    border: 1px solid #eef2f7;
+    margin-bottom: 20px;
+}
+
+.pomodoro-display {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--primary-color);
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 15px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.pomodoro-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.todo-item.completed span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.badge-card {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 20px 15px;
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.badge-card.unlocked {
+    background: linear-gradient(135deg, rgba(18, 184, 197, 0.1), rgba(30, 60, 114, 0.06));
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 25px rgba(18, 184, 197, 0.15);
+}
+
+.badge-card.locked {
+    opacity: 0.55;
+    filter: grayscale(0.8);
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.note-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-right: 5px solid #f59e0b;
+    border-radius: 16px;
+    padding: 18px;
+    position: relative;
+}
+
+.table-search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.table-search-input {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    min-width: 240px;
+    flex: 1;
+    max-width: 380px;
+    background: #f8fafc;
+}
+
+.table-search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: #fff;
+}
+
+/* ============================================================
+   Dark Mode Theme
+   ============================================================ */
+html.dark-mode,
+body.dark-mode {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .sidebar,
+body.dark-mode .dashboard-header,
+body.dark-mode .admin-nav,
+body.dark-mode .admin-section,
+body.dark-mode .feature-card,
+body.dark-mode .kpi-card,
+body.dark-mode .stat-card,
+body.dark-mode .subject-mini-card,
+body.dark-mode .column,
+body.dark-mode .login-card,
+body.dark-mode .modal-content {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .user-profile-widget {
+    background: linear-gradient(180deg, #1e293b, #0f172a) !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode .section-title,
+body.dark-mode .sidebar-menu a,
+body.dark-mode .kpi-info h3,
+body.dark-mode .form-group label {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode p,
+body.dark-mode .kpi-info p,
+body.dark-mode .admin-nav button {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode .sidebar-menu a:hover,
+body.dark-mode .sidebar-menu li.active a {
+    background-color: rgba(18, 184, 197, 0.15) !important;
+    color: #2ddbe8 !important;
+}
+
+body.dark-mode table td {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode table th {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .table-search-input {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .todo-item,
+body.dark-mode .badge-card {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .note-card {
+    background: #292524 !important;
+    border-color: #78350f !important;
+    color: #fef3c7 !important;
+}
+
+body.dark-mode .section-padding {
+    background: #0f172a !important;
+}
+
+body.dark-mode .huge-hero {
+    background: linear-gradient(to bottom, #0f172a, #1e293b) !important;
+}
+
+/* ============================================================
+   Responsive & Mobile Optimization (Phones & Tablets)
+   ============================================================ */
+.open-sidebar,
+.close-sidebar {
+    display: none;
+    cursor: pointer;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 95;
+}
+
+.sidebar-backdrop.active {
+    display: block;
+}
+
+@media (max-width: 991px) {
+    body {
+        padding-bottom: 90px;
     }
 
-    h1[style*="font-size:280px"],
-    h1[style*="font-size: 280px"] {
-        font-size: 150px !important;
+    .open-sidebar,
+    .close-sidebar {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
     }
 
-    h1 span[style*="font-size:160px"] {
-        font-size: 80px !important;
+    .close-sidebar {
+        background: #f1f5f9;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 18px;
+        color: #121e33;
     }
 
-    h2,
-    .section-split.large-split h2,
-    h2[style*="font-size:55px"] {
-        font-size: 38px !important;
+    .sidebar {
+        transform: translateX(100%);
+        width: 280px;
+        max-width: 85vw;
+        z-index: 1000;
     }
 
-    p,
-    p[style*="font-size:26px"],
-    p[style*="font-size:30px"],
-    p[style*="font-size:32px"] {
-        font-size: 22px !important;
-        line-height: 1.6 !important;
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
     }
 
-    /* الازرار التي في الاعلى (اصغر ومتناسقة) */
-    .nav-actions {
-        transform: scale(1.15) !important;
-        /* تم النكبير قليلا ثانية بناء على طلب المستخدم */
-        transform-origin: center center !important;
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-        gap: 10px !important;
-        margin: 5px auto !important;
+    .dashboard-main {
+        margin-right: 0 !important;
+        width: 100% !important;
     }
 
-    .logo img {
-        width: 80px !important;
-        height: 80px !important;
+    .dashboard-header {
+        padding: 12px 15px !important;
+        gap: 10px;
+    }
+
+    .dashboard-header .search-bar {
+        width: 100% !important;
+        max-width: 200px !important;
+    }
+
+    .dashboard-content {
+        padding: 15px !important;
+    }
+
+    .welcome-banner {
+        flex-direction: column !important;
+        text-align: center !important;
+        padding: 24px 18px !important;
+        gap: 20px;
+    }
+
+    .welcome-banner .banner-text h2 {
+        font-size: 24px !important;
+    }
+
+    .welcome-banner .banner-img {
+        width: 140px !important;
+        height: 140px !important;
+        margin: 0 auto;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .stats-grid,
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+    }
+
+    .navbar {
+        padding: 12px 15px !important;
+    }
+
+    .nav-container {
+        justify-content: space-between;
+        gap: 10px;
     }
 
     .logo-text .ar {
-        font-size: 40px !important;
+        font-size: 18px !important;
     }
 
-    /* ازرار الادارة و الالوان و الواتساب */
-    #floating-admin-btn,
-    button[id*="admin-btn"],
-    a[title*="الإدارة"],
-    [id*="floating-admin"],
-    button[title*="الإدارة"] {
-        transform: scale(1.3) !important;
-        transform-origin: bottom left !important;
+    .nav-actions {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
-    #theme-toggle-btn,
-    #color-toggle,
-    .color-toggle,
-    [onclick*="toggle"],
-    [id*="color"] {
-        transform: scale(1.3) !important;
-        transform-origin: bottom left !important;
-        /* لكي يكون على نفس الخط الطولي مع الإدارة */
-        bottom: 125px !important;
-        /* ارفع الزر قليلاً */
+    .motivational-word {
+        font-size: 14px !important;
+        margin-left: 6px !important;
     }
 
-    #fb-floating-btn,
-    #whatsapp-floating-btn,
-    a[href*="wa.me"],
-    .whatsapp,
-    [class*="whatsapp"],
-    img[src*="whatsapp"] {
-        transform: scale(1.3) !important;
-        transform-origin: bottom right !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-decoration: none !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
+    .edu-sticker {
+        display: none !important;
     }
 
-    #whatsapp-floating-btn i {
-        display: inline-block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        line-height: normal !important;
-        text-align: center !important;
-        font-size: 38px !important;
-        transform: translate(1px, -1px) !important;
-        /* لتوسيط رمز الواتساب الأبيض بصرياً بتجاهل ذيله */
+    .admin-nav {
+        gap: 8px !important;
+        padding: 10px !important;
     }
 
-    #fb-floating-btn {
-        bottom: 110px !important;
+    .admin-nav button,
+    .admin-nav > div {
+        padding: 10px 14px !important;
+        font-size: 13px !important;
     }
 
-    #fb-floating-btn i {
-        display: inline-block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        line-height: normal !important;
-        text-align: center !important;
-        font-size: 36px !important;
-        transform: translate(0px, 1px) !important;
+    .admin-section {
+        padding: 15px !important;
     }
 
-    /* زوم الصفحات الداخلية (الإدارة، تسجيل الدخول، والمحتوى الداخلي) */
-    .login-wrapper {
-        zoom: 1.35 !important;
+    table th,
+    table td {
+        padding: 10px 12px !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid,
+    .kpi-grid {
+        grid-template-columns: 1fr !important;
     }
 
-    .admin-nav,
-    .admin-section,
-    body.dashboard-body .container {
-        zoom: 1.25 !important;
+    .pomodoro-display {
+        font-size: 46px !important;
     }
 
-    .content-area,
-    #grades-view,
-    #stages-view {
-        zoom: 1.15 !important;
+    .ultra-btn,
+    .ultra-btn-white {
+        padding: 14px 28px !important;
+        font-size: 18px !important;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .section-padding {
+        padding: 50px 15px !important;
+    }
+
+    .huge-hero {
+        padding: 50px 15px !important;
+    }
+
+    .huge-hero h1 {
+        font-size: 32px !important;
+    }
+
+    #floating-admin-btn-static {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 20px !important;
+        bottom: 82px !important;
+        left: 15px !important;
+    }
+
+    #global-theme-toggle {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 18px !important;
+        bottom: 18px !important;
+        left: 15px !important;
     }
 }

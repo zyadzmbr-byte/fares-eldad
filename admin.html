@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=800">
-    <title>لوحة الإدارة - Spedia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - منصة فارس الضاد التعليمية</title>
     <link rel="stylesheet" href="style.css?v=9">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
         rel="stylesheet">
@@ -184,8 +184,8 @@
 
 <body class="dashboard-body" style="background:#f0f4f8;">
     <div class="container"
-        style="padding:30px; max-width:900px; margin:40px auto; background:#fff; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+        style="padding:25px; max-width:1100px; width:96%; margin:25px auto; background:#fff; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:25px;">
             <h1
                 style="color:var(--primary-color); font-weight:900; font-size:24px; display:flex; align-items:center; gap:10px;">
                 <img src="logo.5.jpg" alt="Logo" style="width:40px; height:40px; border-radius:50%;">
@@ -211,6 +211,26 @@
                     style="background:#12b8c5; padding: 10px 20px; font-size: 16px; margin-left: 10px;">تصفح المحتوى</button>
                 <button onclick="window.location.href='index.html'" class="btn-primary"
                     style="background:#f44336; padding: 10px 20px; font-size: 16px;">خروج للرئيسية</button>
+            </div>
+        </div>
+
+        <!-- Admin KPI Analytics Dashboard -->
+        <div class="kpi-grid" id="admin-kpi-bar">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#2196f3,#1976d2);"><i class="fas fa-users"></i></div>
+                <div class="kpi-info"><h3 id="kpi-users-count">0</h3><p>الطلاب المسجلين</p></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fas fa-key"></i></div>
+                <div class="kpi-info"><h3 id="kpi-codes-count">0</h3><p>إجمالي الأكواد</p></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#00bcd4,#0097a7);"><i class="fas fa-user-check"></i></div>
+                <div class="kpi-info"><h3 id="kpi-att-count">0</h3><p>سجلات الحضور</p></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><i class="fas fa-book-open"></i></div>
+                <div class="kpi-info"><h3 id="kpi-content-count">0</h3><p>المحتوى والاختبارات</p></div>
             </div>
         </div>
 
@@ -342,13 +362,20 @@
                 <button type="button" class="btn-primary w-100" onclick="window.generateStudentCode(event)" style="font-size:18px; padding:15px;">توليد كود عشوائي</button>
             </div>
             <h3 class="mt-30">الأكواد المنشأة</h3>
-            <div style="margin-bottom:15px; display:flex; gap:10px; align-items:center;">
-                <label style="font-weight:bold;">تصنيف الأكواد:</label>
-                <select id="code-filter" onchange="window.renderTables()" style="padding:10px; border-radius:10px; border:1px solid #ccc; width:auto;">
-                    <option value="all">الكل</option>
-                    <option value="used">مستخدم</option>
-                    <option value="available">متاح</option>
-                </select>
+            <div class="table-search-bar">
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <label style="font-weight:bold;">تصنيف الأكواد:</label>
+                    <select id="code-filter" onchange="window.renderTables()" style="padding:10px; border-radius:10px; border:1px solid #ccc; width:auto;">
+                        <option value="all">الكل</option>
+                        <option value="used">مستخدم</option>
+                        <option value="available">متاح</option>
+                    </select>
+                    <input type="text" class="table-search-input" placeholder="بحث في الأكواد..." oninput="filterAdminTable('table-codes', this.value)">
+                </div>
+                <div class="export-toolbar" style="margin:0;">
+                    <button type="button" class="btn-export-excel" onclick="exportTableToExcel('table-codes', 'أكواد_الطلاب', 'الأكواد')"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                    <button type="button" class="btn-export-pdf" onclick="exportTableToPDF('table-codes', 'تقرير أكواد الطلاب', 'منصة فارس الضاد التعليمية')"><i class="fas fa-file-pdf"></i> تصدير PDF</button>
+                </div>
             </div>
             <div style="overflow-x:auto;">
                 <table id="table-codes"></table>
@@ -357,6 +384,13 @@
 
         <div id="tab-users" class="admin-section">
             <h2>الطلاب المسجلين</h2>
+            <div class="table-search-bar">
+                <input type="text" class="table-search-input" placeholder="ابحث باسم الطالب أو الكود أو الصف..." oninput="filterAdminTable('table-users', this.value)">
+                <div class="export-toolbar" style="margin:0;">
+                    <button type="button" class="btn-export-excel" onclick="exportTableToExcel('table-users', 'الطلاب_المسجلين', 'الطلاب')"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                    <button type="button" class="btn-export-pdf" onclick="exportTableToPDF('table-users', 'كشف الطلاب المسجلين', 'منصة فارس الضاد التعليمية')"><i class="fas fa-file-pdf"></i> تصدير PDF</button>
+                </div>
+            </div>
             <div style="overflow-x:auto;">
                 <table id="table-users"></table>
             </div>
@@ -364,6 +398,13 @@
 
         <div id="tab-attendance" class="admin-section">
             <h2>سجل الحضور</h2>
+            <div class="table-search-bar">
+                <input type="text" class="table-search-input" placeholder="ابحث في سجل الحضور..." oninput="filterAdminTable('table-attendance', this.value)">
+                <div class="export-toolbar" style="margin:0;">
+                    <button type="button" class="btn-export-excel" onclick="exportTableToExcel('table-attendance', 'سجل_الحضور', 'الحضور')"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                    <button type="button" class="btn-export-pdf" onclick="exportTableToPDF('table-attendance', 'تقرير سجل الحضور', 'منصة فارس الضاد التعليمية')"><i class="fas fa-file-pdf"></i> تصدير PDF</button>
+                </div>
+            </div>
             <div style="overflow-x:auto; margin-bottom:30px;">
                 <table id="table-attendance"></table>
             </div>
@@ -532,7 +573,16 @@
 
         <div id="tab-results" class="admin-section">
             <h2>سجل حلول الطلاب</h2>
-            <table id="table-submitted-exams"></table>
+            <div class="table-search-bar">
+                <input type="text" class="table-search-input" placeholder="ابحث باسم الطالب أو الامتحان..." oninput="filterAdminTable('table-submitted-exams', this.value)">
+                <div class="export-toolbar" style="margin:0;">
+                    <button type="button" class="btn-export-excel" onclick="exportTableToExcel('table-submitted-exams', 'نتائج_الطلاب', 'النتائج')"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                    <button type="button" class="btn-export-pdf" onclick="exportTableToPDF('table-submitted-exams', 'سجل نتائج وحلول الطلاب', 'منصة فارس الضاد التعليمية')"><i class="fas fa-file-pdf"></i> تصدير PDF</button>
+                </div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table id="table-submitted-exams"></table>
+            </div>
         </div>
 
         <div id="tab-links" class="admin-section">
@@ -568,7 +618,9 @@
                 <button type="submit" class="btn-primary w-100">حفظ ونشر الرابط</button>
             </form>
             <h3 class="mt-30">الروابط الحالية</h3>
-            <table id="table-links"></table>
+            <div style="overflow-x:auto;">
+                <table id="table-links"></table>
+            </div>
         </div>
 
         <div id="tab-files" class="admin-section">
@@ -769,6 +821,10 @@
             </form>
 
             <h3 class="mt-30">جدول التقارير المسجلة</h3>
+            <div class="export-toolbar">
+                <button type="button" class="btn-export-excel" onclick="exportTableToExcel('table-teacher-reports', 'تقارير_المعلمين', 'التقارير')"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                <button type="button" class="btn-export-pdf" onclick="exportTableToPDF('table-teacher-reports', 'تقارير الحصص المشروحة', 'منصة فارس الضاد التعليمية')"><i class="fas fa-file-pdf"></i> تصدير PDF</button>
+            </div>
             <div style="overflow-x:auto;">
                 <table id="table-teacher-reports"></table>
             </div>
@@ -829,10 +885,72 @@
     </div>
 
     <!-- Firebase SDKs -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script type="module" src="firebase-init.js"></script>
     <script type="module" src="firebase-data.js"></script>
+    <script src="export-utils.js?v=1"></script>
+    <script src="theme-utils.js?v=1"></script>
     <script src="script.js?v=9"></script>
     <script>
+        window.renewStudentSubscription = async function (code, fsId) {
+            if (!confirm(`هل تريد تجديد اشتراك الطالب (${code}) لمدة 30 يوماً جديدة؟`)) return;
+            const now = Date.now();
+            const newExpiry = now + (30 * 24 * 60 * 60 * 1000);
+
+            if (window.fsData && window.fsData.updateUser) {
+                try {
+                    await window.fsData.updateUser(fsId || code, {
+                        subscriptionStart: now,
+                        subscriptionExpiresAt: newExpiry
+                    });
+                } catch (e) { console.warn('Firestore renew error:', e); }
+            }
+
+            let localUsers = JSON.parse(localStorage.getItem('spedia_users') || '[]');
+            let idx = localUsers.findIndex(u => u.code === code);
+            if (idx > -1) {
+                localUsers[idx].subscriptionStart = now;
+                localUsers[idx].subscriptionExpiresAt = newExpiry;
+                localStorage.setItem('spedia_users', JSON.stringify(localUsers));
+            }
+
+            if (window.showToast) {
+                window.showToast(`تم تجديد اشتراك الطالب (${code}) لمدة 30 يوماً بنجاح!`, 'success');
+            } else {
+                alert(`تم تجديد اشتراك الطالب (${code}) لمدة 30 يوماً بنجاح!`);
+            }
+            if (window.renderTables) window.renderTables();
+        };
+
+        window.filterAdminTable = function (tableId, query) {
+            const table = document.getElementById(tableId);
+            if (!table) return;
+            const q = (query || '').trim().toLowerCase();
+            const rows = table.querySelectorAll('tr');
+            rows.forEach((tr, idx) => {
+                if (idx === 0) return; // keep header
+                tr.style.display = (!q || tr.innerText.toLowerCase().includes(q)) ? '' : 'none';
+            });
+        };
+
+        window.updateAdminKPIs = function () {
+            const countRows = (id) => {
+                const t = document.getElementById(id);
+                if (!t) return 0;
+                const trs = t.querySelectorAll('tr');
+                return trs.length > 1 ? trs.length - 1 : 0;
+            };
+            const u = document.getElementById('kpi-users-count');
+            const c = document.getElementById('kpi-codes-count');
+            const a = document.getElementById('kpi-att-count');
+            const ct = document.getElementById('kpi-content-count');
+            if (u) u.textContent = countRows('table-users');
+            if (c) c.textContent = countRows('table-codes');
+            if (a) a.textContent = countRows('table-attendance');
+            if (ct) ct.textContent = countRows('table-content') + countRows('table-exams-manager');
+        };
+        setInterval(window.updateAdminKPIs, 2500);
+        document.addEventListener('DOMContentLoaded', () => setTimeout(window.updateAdminKPIs, 1200));
         function showSection(id, btn) {
             document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.admin-nav div, .restricted-nav div').forEach(b => b.classList.remove('active'));
@@ -934,10 +1052,23 @@
 
             const tUsers = document.getElementById('table-users');
             if (tUsers) {
-                let ths = `<th>الكود</th><th>الاسم</th><th>الهاتف</th><th>الصف</th>`;
+                let ths = `<th>الكود</th><th>الاسم</th><th>الهاتف</th><th>الصف</th><th>حالة الاشتراك</th><th>تجديد الاشتراك</th>`;
                 if (adminType === 'full') ths += `<th>حذف</th>`;
                 tUsers.innerHTML = `<tr>${ths}</tr>` + users.map(u => {
-                    let tr = `<td>${u.code}</td><td>${u.name}</td><td>${adminType === 'restricted' ? '********' : u.phone}</td><td>${u.grade}</td>`;
+                    let subHtml = `<span style="background:#e2e8f0; color:#475569; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:800;">يبدأ مع أول دخول</span>`;
+                    if (u.subscriptionExpiresAt) {
+                        const msLeft = u.subscriptionExpiresAt - Date.now();
+                        const daysLeft = Math.ceil(msLeft / (24 * 60 * 60 * 1000));
+                        if (msLeft <= 0) {
+                            subHtml = `<span style="background:#fee2e2; color:#dc2626; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:800;">منتهي ❌</span>`;
+                        } else if (daysLeft <= 5) {
+                            subHtml = `<span style="background:#fef3c7; color:#d97706; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:800;">متبقي ${daysLeft} يوم ⚠️</span>`;
+                        } else {
+                            subHtml = `<span style="background:#d1fae5; color:#059669; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:800;">نشط (${daysLeft} يوم)</span>`;
+                        }
+                    }
+                    let tr = `<td>${u.code}</td><td>${u.name}</td><td>${adminType === 'restricted' ? '********' : u.phone}</td><td>${u.grade}</td><td>${subHtml}</td>`;
+                    tr += `<td><button onclick="window.renewStudentSubscription('${u.code}', '${u.fsId || u.code}')" style="background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:700; font-size:13px;"><i class="fas fa-sync-alt"></i> تجديد 30 يوم</button></td>`;
                     if (adminType === 'full') tr += `<td><button onclick="window.deleteItemGeneric('users', '${u.fsId || u.code}', 'spedia_users', 'code')" style="background:#f44336; color:#fff; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;">حذف</button></td>`;
                     return `<tr>${tr}</tr>`;
                 }).join('');

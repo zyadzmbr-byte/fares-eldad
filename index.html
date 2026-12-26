@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=800">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة فارس الضاد التعليمية</title>
     <link rel="stylesheet" href="style.css?v=9">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
@@ -183,74 +183,77 @@
 
         @media (max-width: 991px) {
             .hero-title-box h1 {
-                font-size: 38px !important;
+                font-size: 34px !important;
             }
 
             .hero-title-box h1.highlight {
-                font-size: 42px !important;
+                font-size: 38px !important;
             }
 
             .section-split.large-split h2 {
-                font-size: 30px !important;
+                font-size: 28px !important;
             }
 
             .large-stat {
                 padding: 15px 20px;
+                min-width: 150px;
             }
 
             .large-stat h3 {
-                font-size: 28px !important;
+                font-size: 26px !important;
             }
 
-            /* --- Mobile Specific Tweaks --- */
-
-            /* 1. Make images slightly larger */
-            .section-split img {
-                width: 100% !important;
-                max-width: 500px !important;
-                transform: scale(1.05);
-                /* slightly larger */
-            }
-
-            /* 2. Main Hero image: Cut bottom half */
             img[alt="Hero Image"] {
-                object-position: top;
-                height: 40vh !important;
-                object-fit: cover !important;
-            }
-
-            /* 3. Removed specific FB override to match WA size perfectly */
-
-            /* 4. Top buttons bigger and clearer */
-            .btn-discover,
-            .btn-login {
-                padding: 12px 25px !important;
-                font-size: 18px !important;
-                font-weight: 900 !important;
-            }
-
-            .cart-icon {
-                width: 50px !important;
-                height: 50px !important;
-                font-size: 22px !important;
+                width: 180px !important;
+                height: 180px !important;
             }
         }
 
+        .faq-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            text-align: right;
+            transition: 0.25s;
+        }
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 22px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #121e33;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 22px 18px;
+            color: #6a7c92;
+            font-size: 16px;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .faq-item.open .faq-question i { transform: rotate(180deg); }
 
-
+        body.dark-mode .faq-item {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .faq-question { color: #f1f5f9 !important; }
+        body.dark-mode .faq-answer { color: #94a3b8 !important; }
 
         @keyframes pulse-gentle {
-            0% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.05);
-            }
-
-            100% {
-                transform: scale(1);
-            }
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
 
         .breath-anim {
@@ -258,10 +261,6 @@
         }
     </style>
 
-    <button id="floating-admin-btn-static" title="لوحة الإدارة" onclick="promptAdmin()"
-        style="position:fixed; bottom:85px; left:20px; z-index:99999; background:linear-gradient(135deg, #121e33, #1e3c72); color:#fff; border:none; width:65px; height:65px; border-radius:50%; font-family:'Tajawal'; font-weight:800; box-shadow:0 10px 20px rgba(0,0,0,0.4); cursor:pointer; font-size:25px; transition:0.3s; display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,0.2);">
-        <i class="fas fa-user-shield"></i>
-    </button>
     <script>
         function promptAdmin(e) {
             if (e) e.preventDefault();
@@ -424,54 +423,146 @@
         <i class="fas fa-atom"></i>
     </div>
     <!-- Portfolio Part 1: Hero -->
-    <section class="huge-hero" style="padding-top:100px; padding-bottom:80px; background:linear-gradient(to bottom, #ebfcfa, #ffffff);">
-        <div style="max-width:800px; margin:0 auto; position:relative; z-index:10; text-align:center;">
+    <section class="huge-hero" style="padding-top:70px; padding-bottom:60px; background:linear-gradient(to bottom, #ebfcfa, #ffffff);">
+        <div style="max-width:850px; margin:0 auto; position:relative; z-index:10; text-align:center;">
             <div style="position:absolute; width:100%; height:100%; background:radial-gradient(circle, #12b8c5 0%, transparent 60%); filter:blur(60px); z-index:-1; opacity:0.15;"></div>
             
-            <img src="hero.5.jpg" alt="Hero Image" style="width:250px; height:250px; object-fit:cover; border-radius:50%; border: 8px solid #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.15); margin: 0 auto 30px auto; display:block;">
+            <div style="display:inline-block; background:rgba(18,184,197,0.12); color:#0e9ba6; padding:8px 20px; border-radius:50px; font-weight:800; font-size:15px; margin-bottom:22px; border:1px solid rgba(18,184,197,0.25);">
+                <i class="fas fa-sparkles"></i> التحديث الشامل الجديد للمنصة
+            </div>
+
+            <img src="hero.5.jpg" alt="Hero Image" style="width:230px; height:230px; object-fit:cover; border-radius:50%; border: 8px solid #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.15); margin: 0 auto 25px auto; display:block;">
             
-            <h1 style="font-size: 50px; font-weight: 900; color: #132644; margin-bottom: 10px;">
+            <h1 style="font-size: 48px; font-weight: 900; color: #132644; margin-bottom: 10px;">
                 أستاذ <span style="color: #12b8c5;"> عماد سعدون</span>
             </h1>
-            <p style="font-size: 24px; color: #6a7c92; font-weight: 700; margin-bottom: 0;">
-                معلم خبير لغة عربية
+            <p style="font-size: 22px; color: #6a7c92; font-weight: 700; margin-bottom: 28px;">
+                معلم خبير لغة عربية — نحو، بلاغة، أدب، وتفوق مضمون
             </p>
+
+            <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+                <a href="login.html" class="ultra-btn" style="font-size:20px; padding:15px 38px; text-decoration:none;">
+                    <i class="fas fa-sign-in-alt"></i> دخول الطلاب
+                </a>
+                <a href="explore.html" class="ultra-btn-white" style="font-size:20px; padding:15px 34px; text-decoration:none; border:2px solid #e2e8f0;">
+                    <i class="fas fa-compass" style="margin-left:8px; color:#12b8c5;"></i> تصفح الكورسات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="section-padding" style="padding:35px 20px; background:transparent;">
+        <div class="kpi-grid" style="max-width:1050px; margin:0 auto;">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#12b8c5,#0e9ba6);"><i class="fas fa-user-graduate"></i></div>
+                <div class="kpi-info"><h3>+2,500</h3><p>طالب متفوق بالمنصة</p></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fas fa-video"></i></div>
+                <div class="kpi-info"><h3>+180</h3><p>حصة وشرح مبسط</p></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><i class="fas fa-file-alt"></i></div>
+                <div class="kpi-info"><h3>+120</h3><p>اختبار ومذكرة ذكية</p></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fas fa-award"></i></div>
+                <div class="kpi-info"><h3>98%</h3><p>نسبة الرضا والتفوق</p></div>
+            </div>
         </div>
     </section>
 
     <!-- Portfolio Part 2: Info & Features -->
-    <section class="section-padding" style="background:#ffffff; padding-top:40px; padding-bottom:80px;">
-        <div style="max-width:1000px; margin:0 auto; text-align:center;">
-            <h2 style="font-size: 38px; font-weight: 900; color: #132644; margin-bottom: 50px;">لماذا تختار منصتنا؟</h2>
+    <section class="section-padding" style="background:#ffffff; padding-top:50px; padding-bottom:60px;">
+        <div style="max-width:1050px; margin:0 auto; text-align:center;">
+            <h2 style="font-size: 36px; font-weight: 900; color: #132644; margin-bottom: 40px;">لماذا تختار منصتنا؟</h2>
             
-            <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
-                <div style="flex:1; min-width:280px; background:#f8fafc; padding:40px 20px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.05); transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='none'">
-                    <i class="fas fa-video" style="font-size:50px; color:#12b8c5; margin-bottom:20px;"></i>
-                    <h3 style="font-size:24px; font-weight:800; color:#132644; margin-bottom:15px;">شرح احترافي مبسط</h3>
-                    <p style="font-size:18px; color:#6a7c92; line-height:1.6;">فيديوهات مسجلة بجودة عالية ومباشرة تضمن لك فهم أعمق للمادة العلمية بعيداً عن التعقيد.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center;">
+                <div class="feature-card" style="flex:1; min-width:260px; transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='none'">
+                    <i class="fas fa-video" style="font-size:46px; color:#12b8c5; margin-bottom:18px;"></i>
+                    <h3 style="font-size:22px; font-weight:800; color:#132644; margin-bottom:12px;">شرح احترافي مبسط</h3>
+                    <p style="font-size:16px; color:#6a7c92; line-height:1.7;">فيديوهات مسجلة بجودة عالية ومباشرة تضمن لك فهم أعمق للمادة العلمية بعيداً عن التعقيد.</p>
                 </div>
                 
-                <div style="flex:1; min-width:280px; background:#f8fafc; padding:40px 20px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.05); transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='none'">
-                    <i class="fas fa-book-open" style="font-size:50px; color:#e67e22; margin-bottom:20px;"></i>
-                    <h3 style="font-size:24px; font-weight:800; color:#132644; margin-bottom:15px;">مذكرات شاملة وذكية</h3>
-                    <p style="font-size:18px; color:#6a7c92; line-height:1.6;">ملخصات قوية ومذكرات مصممة بأحدث الأساليب لضمان استيعابك الكامل للدروس والمراجعات.</p>
+                <div class="feature-card" style="flex:1; min-width:260px; transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='none'">
+                    <i class="fas fa-book-open" style="font-size:46px; color:#e67e22; margin-bottom:18px;"></i>
+                    <h3 style="font-size:22px; font-weight:800; color:#132644; margin-bottom:12px;">مذكرات شاملة وذكية</h3>
+                    <p style="font-size:16px; color:#6a7c92; line-height:1.7;">ملخصات قوية ومذكرات مصممة بأحدث الأساليب لضمان استيعابك الكامل للدروس والمراجعات.</p>
                 </div>
 
-                <div style="flex:1; min-width:280px; background:#f8fafc; padding:40px 20px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.05); transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='none'">
-                    <i class="fas fa-tasks" style="font-size:50px; color:#9b59b6; margin-bottom:20px;"></i>
-                    <h3 style="font-size:24px; font-weight:800; color:#132644; margin-bottom:15px;">متابعة وتقييم مستمر</h3>
-                    <p style="font-size:18px; color:#6a7c92; line-height:1.6;">اختبارات دورية وواجبات لتقييم مستواك بشكل دائم والتأكد من تقدمك نحو التفوق.</p>
+                <div class="feature-card" style="flex:1; min-width:260px; transition:transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='none'">
+                    <i class="fas fa-tasks" style="font-size:46px; color:#9b59b6; margin-bottom:18px;"></i>
+                    <h3 style="font-size:22px; font-weight:800; color:#132644; margin-bottom:12px;">متابعة وتقييم مستمر</h3>
+                    <p style="font-size:16px; color:#6a7c92; line-height:1.7;">اختبارات دورية وتقارير شهرية وتصدير فوري للنتائج لتقييم مستواك بشكل دائم.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Student Journey Section -->
+    <section class="section-padding" style="background:transparent; padding:60px 20px;">
+        <div style="max-width:1050px; margin:0 auto; text-align:center;">
+            <h2 style="font-size:34px; font-weight:900; color:#132644; margin-bottom:35px;">رحلتك نحو الدرجة النهائية</h2>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px;">
+                <div class="feature-card">
+                    <div style="width:45px; height:45px; border-radius:50%; background:#12b8c5; color:#fff; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">1</div>
+                    <h4 style="font-size:18px; font-weight:800; margin-bottom:8px;">سجّل دخولك بالكود</h4>
+                    <p style="font-size:14px; color:#6a7c92;">ادخل لوحة الطالب الخاصة بك وتابع جدولك ومهامك.</p>
+                </div>
+                <div class="feature-card">
+                    <div style="width:45px; height:45px; border-radius:50%; background:#3b82f6; color:#fff; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">2</div>
+                    <h4 style="font-size:18px; font-weight:800; margin-bottom:8px;">شاهد الشرح والمذكرات</h4>
+                    <p style="font-size:14px; color:#6a7c92;">ذاكر الدروس مع مؤقت البومودورو والملاحظات السريعة.</p>
+                </div>
+                <div class="feature-card">
+                    <div style="width:45px; height:45px; border-radius:50%; background:#f59e0b; color:#fff; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">3</div>
+                    <h4 style="font-size:18px; font-weight:800; margin-bottom:8px;">اختبر مستواك</h4>
+                    <p style="font-size:14px; color:#6a7c92;">حل الاختبارات والواجبات واحصل على تقييم فوري.</p>
+                </div>
+                <div class="feature-card">
+                    <div style="width:45px; height:45px; border-radius:50%; background:#10b981; color:#fff; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">4</div>
+                    <h4 style="font-size:18px; font-weight:800; margin-bottom:8px;">اجمع الأوسمة والتفوق</h4>
+                    <p style="font-size:14px; color:#6a7c92;">ارفع نقاطك وتابع تقاريرك الشهرية واحفظها PDF.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding" style="background:#ffffff; padding:60px 20px;">
+        <div style="max-width:800px; margin:0 auto; text-align:center;">
+            <h2 style="font-size:32px; font-weight:900; color:#132644; margin-bottom:30px;">الأسئلة الشائعة</h2>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    <span>كيف أحصل على كود الطالب للدخول للمنصة؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">يمكنك التواصل مباشرة عبر زر الواتساب بالأسفل للحصول على كود الاشتراك الخاص بك وتفعيل حسابك فوراً.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    <span>هل تعمل المنصة بشكل ممتاز على الهاتف المحمول؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">نعم! تم تحديث المنصة بالكامل لتعمل بسلاسة تامة على الهواتف الذكية والأجهزة اللوحية والكمبيوتر مع دعم الوضع الليلي.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    <span>هل يمكنني تحميل تقاريري ونتائجي كملف PDF؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">بالتأكيد، يمكنك من داخل لوحة الطالب تصدير نتائجك وتقاريرك الشهرية وملاحظاتك الدراسية بصيغة PDF أو Excel بضغطة زر.</div>
+            </div>
+        </div>
+    </section>
+
     <!-- Portfolio Part 3: Login & Social -->
-    <section class="section-padding" style="background:#f4f7fa; text-align:center; padding-top:80px; padding-bottom:100px;">
+    <section class="section-padding" style="background:#f4f7fa; text-align:center; padding-top:60px; padding-bottom:80px;">
         <div style="max-width:600px; margin:0 auto;">
-            <h2 style="font-size: 32px; font-weight: 900; color: #132644; margin-bottom: 30px;">ابدأ رحلتك التعليمية الآن</h2>
+            <h2 style="font-size: 32px; font-weight: 900; color: #132644; margin-bottom: 25px;">ابدأ رحلتك التعليمية الآن</h2>
             
-            <a href="login.html" class="ultra-btn" style="display:inline-block; font-size:28px; padding:20px 60px; border-radius:50px; margin-bottom:40px; text-decoration:none;">
+            <a href="login.html" class="ultra-btn" style="display:inline-flex; font-size:24px; padding:18px 50px; border-radius:50px; margin-bottom:30px; text-decoration:none;">
                 <i class="fas fa-sign-in-alt" style="margin-left:10px;"></i> تسجيل الدخول
             </a>
             
@@ -488,6 +579,8 @@
     <!-- Firebase SDKs -->
     <script type="module" src="firebase-init.js"></script>
     <script type="module" src="firebase-data.js"></script>
+    <script src="export-utils.js?v=1"></script>
+    <script src="theme-utils.js?v=1"></script>
     <script src="script.js?v=9"></script>
 </body>
 
